@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My first character</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #aab4bd; font: 15px system-ui, sans-serif }
+  p { position: fixed; left: 16px; top: 16px; margin: 0; padding: 8px 12px; border-radius: 8px; background: #ffffffcc }
+</style>
+<p id="say">Loading</p>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js": "sha384-T/E3B9AvPtLn5PKD7aTSFqizQcA4kHDfU0lub7u0fvM4w9BMGcSb3yI7r5LqMAMn",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js": "sha384-drH6BueSlcvoXCwAqWkNJvXwu2Ax3mnGOmZnIXaomedIw+uXSP9Bf/XIUINgLUW+",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/controls/OrbitControls.js": "sha384-ZVBN/wmVxgX0mUGjFJXakzzdZrAF4g4aHfKyusbjoF0WsVXSoGpeM/qRaVnXtaFo",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/FBXLoader.js": "sha384-HWS8nqu7M57GPaTYn6r61y6zwabMREz1evPnHu6qfOC3DqEZHRnaSlAsDfY2uhqb",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/fflate.module.js": "sha384-BaUYNiE+BP+F0MKnODpAtKPpn7K1s1eJl1a8oQaMsOG5VQ0y6BZEQI43xG305UBP",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/curves/NURBSCurve.js": "sha384-tw5rvWcQ0nkzJd7SA59GIAUFRiafBtcpvq8daKUvPjnr3VPyW1aHKujs5o5H7WCM",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/curves/NURBSUtils.js": "sha384-Cu2oZY5IDaRj/C7bT2XpamgZ2jLza8cD0U0CnHiQGpqP1AaHd/W2G44FIJBWXrzX",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/GLTFLoader.js": "sha384-WH6tljjFikpYMGa2JMqlbJlM1lEMkd/Y6Sqnuog1rX87eShphltUQI5NKByEo4CP",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/BufferGeometryUtils.js": "sha384-NArny884Zj3HwjLRjeY1kbfLZnAHIElzho3N71FW0eMGxxBT+QuLEiSnSgpSaBXh",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/SkeletonUtils.js": "sha384-Pozn8j5+YFr3ak8Pm90ayqDrGYn/DV7vVs/YIIqzJhzeJT0LQksoS1fZQ5lfsYlw",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/environments/RoomEnvironment.js": "sha384-/H49oz0ZtMgJNgMZ+OhhuMuKBOsaiC3kY0/PZSvgJJXAOJJwmSBJjzlV5lJul3MB",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/BVHLoader.js": "sha384-AdTNFc5HdXUSQ4Gw3ZT4j48d2O7QQdf0opIVHVwozQ9TWSyFKDDVX1SMjRS1nfeV"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const NAME = 'Rowan';
+const { loadCharacter } = await import(`./characters/${NAME}/crayon-character.js`);
+const say = document.querySelector('#say');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+document.body.append(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#aab4bd');
+scene.fog = new THREE.Fog('#aab4bd', 15, 45);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment()).texture;
+scene.environmentIntensity = 0.5;
+
+const sun = new THREE.DirectionalLight('#fff4e6', 2.5);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+scene.add(sun, sun.target);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: '#8b959d' }));
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor, new THREE.GridHelper(200, 200, '#707a82', '#7d878f'));
+
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+function resize() {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+}
+resize();
+addEventListener('resize', resize);
+
+const keys = new Set();
+addEventListener('keydown', (e) => keys.add(e.code));
+addEventListener('keyup', (e) => keys.delete(e.code));
+addEventListener('blur', () => keys.clear());
+const held = (...codes) => codes.some((code) => keys.has(code)) ? 1 : 0;
+
+const hero = await loadCharacter(`characters/${NAME}/`);
+scene.add(hero.object);
+let playing = '';
+function play(name) {
+  if (name !== playing) hero.play(name);
+  playing = name;
+}
+play('Idle');
+say.textContent = 'W A S D or arrow keys to walk, Shift to run';
+
+let last = performance.now();
+renderer.setAnimationLoop(() => {
+  const now = performance.now();
+  const dt = Math.min((now - last) / 1000, 0.1);
+  last = now;
+  const x = held('KeyD', 'ArrowRight') - held('KeyA', 'ArrowLeft');
+  const z = held('KeyS', 'ArrowDown') - held('KeyW', 'ArrowUp');
+  const at = hero.object.position;
+
+  if (x || z) {
+    const move = held('ShiftLeft', 'ShiftRight') ? 'Run' : 'Walk';
+    play(move);
+    const angle = Math.atan2(x, z);
+    const turn = Math.atan2(Math.sin(angle - hero.object.rotation.y), Math.cos(angle - hero.object.rotation.y));
+    hero.object.rotation.y += turn * Math.min(1, dt * 10);
+    at.x += Math.sin(angle) * hero.speed(move) * dt;
+    at.z += Math.cos(angle) * hero.speed(move) * dt;
+  } else play('Idle');
+
+  hero.update(dt, camera);
+  camera.position.set(at.x, 2.2, at.z + 5.5);
+  camera.lookAt(at.x, 1, at.z);
+  sun.position.set(at.x + 3, 6, at.z + 4);
+  sun.target.position.copy(at);
+  renderer.render(scene, camera);
+});
+</script>
+</html>

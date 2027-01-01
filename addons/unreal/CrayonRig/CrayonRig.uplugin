@@ -1,0 +1,17 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0.0",
+  "FriendlyName": "Crayon Rig",
+  "Description": "Brings in characters from Crayon Humans by itself: mesh, detail levels, materials, animations and retargeting",
+  "Category": "Importers",
+  "CreatedBy": "Crayon",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "Modules": [],
+  "Plugins": [
+    { "Name": "PythonScriptPlugin", "Enabled": true },
+    { "Name": "EditorScriptingUtilities", "Enabled": true },
+    { "Name": "IKRig", "Enabled": true }
+  ]
+}

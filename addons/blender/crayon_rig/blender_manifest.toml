@@ -1,0 +1,13 @@
+schema_version = "1.0.0"
+id = "crayon_rig"
+version = "1.0.0"
+name = "Crayon Rig"
+tagline = "Brings in characters from Crayon Humans, and puts any animation on them"
+maintainer = "Crayon"
+type = "add-on"
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+tags = ["Import-Export", "Rigging", "Animation"]
+
+[permissions]
+files = "Look for characters in the Downloads folder"

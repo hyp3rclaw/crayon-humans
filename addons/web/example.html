@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHARACTER</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #c9cdd2; font: 15px system-ui, sans-serif; color: #1c1f23; overflow: hidden }
+  canvas { display: block }
+  #bar { position: fixed; left: 16px; top: 16px; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100vw - 32px); max-height: 40vh; overflow: auto }
+  button, label { font: inherit; padding: 7px 12px; border: 0; border-radius: 6px; background: #ffffffcc; color: inherit; cursor: pointer }
+  button[aria-pressed=true] { background: #1c1f23; color: #fff }
+  #say { position: fixed; left: 16px; bottom: 16px; margin: 0 }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js": "sha384-T/E3B9AvPtLn5PKD7aTSFqizQcA4kHDfU0lub7u0fvM4w9BMGcSb3yI7r5LqMAMn",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js": "sha384-drH6BueSlcvoXCwAqWkNJvXwu2Ax3mnGOmZnIXaomedIw+uXSP9Bf/XIUINgLUW+",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/controls/OrbitControls.js": "sha384-ZVBN/wmVxgX0mUGjFJXakzzdZrAF4g4aHfKyusbjoF0WsVXSoGpeM/qRaVnXtaFo",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/FBXLoader.js": "sha384-HWS8nqu7M57GPaTYn6r61y6zwabMREz1evPnHu6qfOC3DqEZHRnaSlAsDfY2uhqb",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/fflate.module.js": "sha384-BaUYNiE+BP+F0MKnODpAtKPpn7K1s1eJl1a8oQaMsOG5VQ0y6BZEQI43xG305UBP",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/curves/NURBSCurve.js": "sha384-tw5rvWcQ0nkzJd7SA59GIAUFRiafBtcpvq8daKUvPjnr3VPyW1aHKujs5o5H7WCM",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/curves/NURBSUtils.js": "sha384-Cu2oZY5IDaRj/C7bT2XpamgZ2jLza8cD0U0CnHiQGpqP1AaHd/W2G44FIJBWXrzX",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/GLTFLoader.js": "sha384-WH6tljjFikpYMGa2JMqlbJlM1lEMkd/Y6Sqnuog1rX87eShphltUQI5NKByEo4CP",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/BufferGeometryUtils.js": "sha384-NArny884Zj3HwjLRjeY1kbfLZnAHIElzho3N71FW0eMGxxBT+QuLEiSnSgpSaBXh",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/SkeletonUtils.js": "sha384-Pozn8j5+YFr3ak8Pm90ayqDrGYn/DV7vVs/YIIqzJhzeJT0LQksoS1fZQ5lfsYlw",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/environments/RoomEnvironment.js": "sha384-/H49oz0ZtMgJNgMZ+OhhuMuKBOsaiC3kY0/PZSvgJJXAOJJwmSBJjzlV5lJul3MB",
+    "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/BVHLoader.js": "sha384-AdTNFc5HdXUSQ4Gw3ZT4j48d2O7QQdf0opIVHVwozQ9TWSyFKDDVX1SMjRS1nfeV"
+  }
+}
+</script>
+<div id="bar"></div>
+<p id="say">Loading</p>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { loadCharacter } from './crayon-character.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true }), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, .05, 100), orbit = new OrbitControls(camera, renderer.domElement), say = document.querySelector('#say');
+document.body.append(renderer.domElement); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true;
+scene.background = new THREE.Color('#c9cdd2'); scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment()).texture; scene.environmentIntensity = .55;
+const sun = new THREE.DirectionalLight('#fff4e6', 2.4); sun.position.set(2, 4, 3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; Object.assign(sun.shadow.camera, { left: -2, right: 2, top: 2.5, bottom: -1 }); scene.add(sun);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.ShadowMaterial({ opacity: .25 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+camera.position.set(1.4, 1.4, 4.2); orbit.target.set(0, .95, 0); orbit.enableDamping = true;
+const size = () => { renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }; size(); addEventListener('resize', size);
+
+try {
+  const c = window.character = await loadCharacter('./'), bar = document.querySelector('#bar'); scene.add(c.object); say.textContent = '';
+  const play = n => { c.play(n); for (const b of bar.querySelectorAll('button')) b.ariaPressed = String(b.dataset.n === n); }, button = n => { const b = document.createElement('button'); b.textContent = n.replace(/_/g, ' '); b.dataset.n = n; b.onclick = () => play(n); bar.insertBefore(b, more); };
+  const more = document.createElement('label'); more.textContent = 'Add an animation'; const pick = document.createElement('input'); pick.type = 'file'; pick.accept = '.bvh,.fbx,.glb,.gltf'; pick.multiple = true; pick.hidden = true; more.append(pick); bar.append(more);
+  pick.onchange = async () => { for (const f of pick.files) try { const made = await c.addAnimations(f); made.forEach(button); play(made[0]); say.textContent = ''; } catch (e) { say.textContent = `${f.name}: ${e.message}`; } };
+  c.names.forEach(button); if (c.names[0]) play(c.names[0]);
+  let last = performance.now(); renderer.setAnimationLoop(() => { const now = performance.now(); c.update(Math.min((now - last) / 1000, .1), camera); last = now; orbit.update(); renderer.render(scene, camera); });
+} catch (e) { say.textContent = location.protocol === 'file:' ? 'Open this through a local web server, for example: npx serve' : `The character did not load: ${e.message}`; }
+</script>
+</html>

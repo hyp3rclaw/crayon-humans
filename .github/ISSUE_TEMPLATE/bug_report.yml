@@ -1,0 +1,36 @@
+name: Bug report
+description: Report something broken in the editor, exports, or engine add-ons
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a bug! For security issues, please see SECURITY.md instead of opening a public issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Tell us what went wrong and what you expected to see.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start with `npm start`
+        2. Pick character / outfit / animation...
+        3. Press Export...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS & Node version
+      placeholder: "e.g. Chrome 132, macOS 15, Node 22 (or Blender 4.3 / Godot 4.3)"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Saved character file or screenshots (optional)
+      description: Drag and drop screenshots or a saved character file if it helps reproduce the issue.

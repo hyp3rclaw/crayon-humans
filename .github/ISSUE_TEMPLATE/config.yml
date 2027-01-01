@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Crayon Discord (Feedback & Show what you made)
+    url: https://discord.gg/G2WgtQnN8g
+    about: Ask questions, drop feedback, and share characters or games you made.
+  - name: Try Crayon
+    url: https://app.usecrayon.ai/
+    about: Build playable 3D games with Crayon.
+  - name: Follow updates on X (@TusharXo)
+    url: https://x.com/TusharXo
+    about: Releases, demos, and behind-the-scenes updates.

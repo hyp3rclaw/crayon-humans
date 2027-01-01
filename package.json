@@ -1,0 +1,15 @@
+{
+  "name": "crayon-humans",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A 3D character editor that runs in the browser",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "addons": "node tools/addons.mjs",
+    "cloth": "node tools/cloth.mjs",
+    "test": "node test/check.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

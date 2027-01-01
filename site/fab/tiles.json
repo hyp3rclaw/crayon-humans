@@ -1,0 +1,146 @@
+{
+ "jersey": {
+  "size": 0.205,
+  "rough": [
+   0.553,
+   0.11
+  ],
+  "from_": "jogging_melange"
+ },
+ "marl": {
+  "size": 0.215,
+  "rough": [
+   0.575,
+   0.088
+  ],
+  "from_": "jogging_melange"
+ },
+ "fleece": {
+  "size": 0.15,
+  "rough": [
+   0.534,
+   0.089
+  ],
+  "from_": "knitted_fleece"
+ },
+ "rib": {
+  "size": 0.19,
+  "rough": [
+   0.616,
+   0.048
+  ],
+  "from_": "jogging_melange"
+ },
+ "knit": {
+  "size": 0.2,
+  "rough": [
+   0.792,
+   0.126
+  ],
+  "from_": "Fabric019"
+ },
+ "denim": {
+  "size": 0.22,
+  "rough": [
+   0.873,
+   -0.084
+  ],
+  "from_": "denim_fabric_04"
+ },
+ "chino": {
+  "size": 0.2,
+  "rough": [
+   0.859,
+   -0.194
+  ],
+  "from_": "terlenka"
+ },
+ "poplin": {
+  "size": 0.17,
+  "rough": [
+   1.294,
+   -0.486
+  ],
+  "from_": "stretch_poplin"
+ },
+ "linen": {
+  "size": 0.22,
+  "rough": [
+   0.979,
+   -0.261
+  ],
+  "from_": "rough_linen"
+ },
+ "cord": {
+  "size": 0.215,
+  "rough": [
+   0.476,
+   0.261
+  ],
+  "from_": "ribbed_corduroy"
+ },
+ "satin": {
+  "size": 0.2,
+  "rough": [
+   0.18,
+   0.316
+  ],
+  "from_": "crepe_satin"
+ },
+ "crepe": {
+  "size": 0.2,
+  "rough": [
+   0.138,
+   0.711
+  ],
+  "from_": "crepe_georgette"
+ },
+ "nylon": {
+  "size": 0.128,
+  "rough": [
+   1.203,
+   -0.389
+  ],
+  "from_": "stretch_poplin"
+ },
+ "herring": {
+  "size": 0.215,
+  "rough": [
+   0.881,
+   -0.02
+  ],
+  "from_": "poly_wool_herringbone"
+ },
+ "leather": {
+  "size": 0.17,
+  "rough": [
+   0.159,
+   0.503
+  ],
+  "from_": "brown_leather"
+ },
+ "terry": {
+  "size": 0.215,
+  "rough": [
+   0.596,
+   0.091
+  ],
+  "from_": "terry_cloth"
+ },
+ "waffle": {
+  "size": 0.215,
+  "rough": [
+   0.901,
+   -0.205
+  ],
+  "from_": "waffle_pique_cotton"
+ },
+ "velvet": {
+  "size": 0.215,
+  "rough": [
+   0.651,
+   0.075
+  ],
+  "from_": "velour_velvet"
+ }
+}

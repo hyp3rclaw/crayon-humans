@@ -1,0 +1,14 @@
+import fs from 'fs'; import { gzipSync } from 'zlib'; import { createHash } from 'crypto';
+const read = (d, at = '') => fs.readdirSync(d, { withFileTypes: true }).filter(e => !/^(__pycache__|\.)/.test(e.name)).sort((a, b) => a.name < b.name ? -1 : 1).flatMap(e => e.isDirectory() ? read(d + '/' + e.name, at + e.name + '/') : [[at + e.name, fs.readFileSync(d + '/' + e.name, 'utf8')]]);
+function unity(files) {
+  const id = p => createHash('md5').update('crayon-rig/' + p).digest('hex'), out = [], put = (name, data) => { const b = Buffer.from(data), h = Buffer.alloc(512); h.write(name, 0); h.write('0000644\0', 100); h.write('0000000\0', 108); h.write('0000000\0', 116); h.write(b.length.toString(8).padStart(11, '0') + '\0', 124); h.write('00000000000\0', 136); h.write('        ', 148); h.write('0', 156); h.write('ustar\0', 257); h.write('00', 263); h.write([...h].reduce((a, x) => a + x).toString(8).padStart(6, '0') + '\0 ', 148); out.push(h, b, Buffer.alloc((512 - b.length % 512) % 512)); };
+  const dirs = new Set(files.flatMap(([p]) => p.split('/').slice(0, -1).map((_, i, a) => a.slice(0, i + 1).join('/'))));
+  for (const d of dirs) { put(`${id(d)}/asset.meta`, `fileFormatVersion: 2\nguid: ${id(d)}\nfolderAsset: yes\nDefaultImporter:\n  externalObjects: {}\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n`); put(`${id(d)}/pathname`, 'Assets/' + d); }
+  for (const [p, s] of files) { put(`${id(p)}/asset`, s); put(`${id(p)}/asset.meta`, `fileFormatVersion: 2\nguid: ${id(p)}\n${p.endsWith('.cs') ? 'MonoImporter:\n  externalObjects: {}\n  serializedVersion: 2\n  defaultReferences: []\n  executionOrder: 0\n  icon: {instanceID: 0}\n' : 'DefaultImporter:\n  externalObjects: {}\n'}  userData: \n  assetBundleName: \n  assetBundleVariant: \n`); put(`${id(p)}/pathname`, 'Assets/' + p); }
+  return gzipSync(Buffer.concat([...out, Buffer.alloc(1024)]), { level: 9 }).toString('base64');
+}
+const A = { blender: read('addons/blender/crayon_rig'), godot: read('addons/godot'), unity: read('addons/unity'), unreal: read('addons/unreal'), web: read('addons/web'), rig: [...read('addons/rig'), ['crayon-rig.js', fs.readFileSync('site/crayon-rig.js', 'utf8')]] };
+const o = Object.fromEntries(Object.entries(A).map(([k, v]) => [k, Object.fromEntries(v)])); o.unity = { 'CrayonRig.unitypackage': { base64: unity(A.unity) } };
+fs.writeFileSync('site/addons.json', JSON.stringify(o)); console.log(Object.entries(o).map(([k, v]) => k + ': ' + Object.keys(v).join(', ')).join('\n'), '\n' + (fs.statSync('site/addons.json').size / 1e3).toFixed(0), 'kB');
+const sizes = fs.readdirSync('site', { recursive: true, withFileTypes: true }).filter(e => e.isFile() && /\.(json|jpg|webp|bin|wasm|txt)$/.test(e.name)).map(e => `${e.parentPath}/${e.name}`.replaceAll('\\', '/').slice(5)).sort((a, b) => a < b ? -1 : 1);
+fs.writeFileSync('site/sizes.js', `export default {${sizes.map(f => `${JSON.stringify(f)}:${fs.statSync('site/' + f).size}`).join(',\n')}};\n`);
