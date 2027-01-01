@@ -4,6 +4,7 @@ A 3D character editor that runs in the browser — open-source, local-first, and
 
 [![GitHub Stars](https://img.shields.io/github/stars/hyp3rclaw/crayon-humans?style=flat-square)](https://github.com/hyp3rclaw/crayon-humans/stargazers)
 [![Try Crayon](https://img.shields.io/badge/Try%20Crayon-app.usecrayon.ai-d93712?style=flat-square)](https://app.usecrayon.ai/)
+[![Watch Demo on YouTube](https://img.shields.io/badge/YouTube-Watch%20Demo-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/9uydIC8mLM8)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/G2WgtQnN8g)
 [![Follow on X](https://img.shields.io/badge/X-%40TusharXo-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/TusharXo)
 [![License: Apache-2.0](https://img.shields.io/badge/Code-Apache%202.0-blue?style=flat-square)](LICENSE)
@@ -14,7 +15,7 @@ A 3D character editor that runs in the browser — open-source, local-first, and
 
 Pick a person, change the body, face, skin, hair and clothes, sculpt by hand, choose from more than 2,000 animations, and export for Blender, Unity, Unreal, Godot, Three.js or as a plain file. There is no account and no server. Your characters stay on your computer.
 
-> **Built by [Crayon](https://app.usecrayon.ai/)** — want to turn your characters and ideas into full playable 3D games? [Try Crayon](https://app.usecrayon.ai/) or join the [Crayon Discord](https://discord.gg/G2WgtQnN8g) to share what you make and drop feedback.
+> **Built by [Crayon](https://app.usecrayon.ai/)** — [watch the walkthrough on YouTube](https://youtu.be/9uydIC8mLM8), [try Crayon](https://app.usecrayon.ai/) to turn your characters into full playable 3D games, or join the [Crayon Discord](https://discord.gg/G2WgtQnN8g) to share what you make and drop feedback.
 
 ![The editor: ready-made outfits on the left, Cole walking in one of them on the right](docs/images/editor.jpg)
 
@@ -118,6 +119,7 @@ The tools that made the bodies, clothes and animations are not included, so the 
 Crayon Humans is built by **Crayon**.
 
 - **Try Crayon:** [app.usecrayon.ai](https://app.usecrayon.ai/) — build and play 3D games with your characters.
+- **YouTube walkthrough:** [Watch the demo](https://youtu.be/9uydIC8mLM8) — see Crayon Humans in action.
 - **Discord (feedback & showcase):** [discord.gg/G2WgtQnN8g](https://discord.gg/G2WgtQnN8g) — drop feedback, request outfits/animations, or share what you made.
 - **X / Twitter:** [@TusharXo](https://x.com/TusharXo) — updates, demos, and releases.
 - **Bugs & feature ideas:** [Open an issue](https://github.com/hyp3rclaw/crayon-humans/issues) right here on GitHub.
